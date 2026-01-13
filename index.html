@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday 🎉</title>
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: linear-gradient(135deg, #ff7eb3, #65c7f7, #ffd86f);
+      font-family: Arial, sans-serif;
+      text-align:center;
+      color:white;
+      overflow:hidden;
+    }
+
+    .card{
+      background: rgba(255,255,255,0.15);
+      padding:40px;
+      border-radius:20px;
+      box-shadow:0 10px 30px rgba(0,0,0,0.3);
+      backdrop-filter: blur(8px);
+      max-width:500px;
+      animation: pop 1s ease;
+    }
+
+    h1{
+      font-size:45px;
+      margin:0;
+    }
+
+    p{
+      font-size:18px;
+      margin-top:10px;
+      line-height:1.5;
+    }
+
+    button{
+      margin-top:20px;
+      padding:12px 25px;
+      border:none;
+      border-radius:12px;
+      font-size:16px;
+      cursor:pointer;
+      background:#fff;
+      color:#333;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    button:hover{
+      transform: scale(1.05);
+      background:#ffd86f;
+    }
+
+    /* floating balloons */
+    .balloon{
+      position:absolute;
+      bottom:-100px;
+      width:50px;
+      height:70px;
+      border-radius:50%;
+      animation: float 6s infinite ease-in;
+      opacity:0.9;
+    }
+
+    .balloon::after{
+      content:"";
+      position:absolute;
+      width:2px;
+      height:50px;
+      background:rgba(255,255,255,0.8);
+      top:70px;
+      left:50%;
+      transform:translateX(-50%);
+    }
+
+    @keyframes float{
+      0% {transform: translateY(0);}
+      100% {transform: translateY(-120vh);}
+    }
+
+    @keyframes pop{
+      0% {transform: scale(0.5); opacity:0;}
+      100% {transform: scale(1); opacity:1;}
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Balloons -->
+  <div class="balloon" style="left:10%; background:#ff4d6d; animation-delay:0s;"></div>
+  <div class="balloon" style="left:30%; background:#ffd86f; animation-delay:1s;"></div>
+  <div class="balloon" style="left:50%; background:#65c7f7; animation-delay:2s;"></div>
+  <div class="balloon" style="left:70%; background:#9d4edd; animation-delay:3s;"></div>
+  <div class="balloon" style="left:90%; background:#00f5d4; animation-delay:4s;"></div>
+
+  <!-- Birthday Card -->
+  <div class="card">
+    <h1>🎂 Happy Birthday 🎉 LIZI My love❤️✨</h1>
+    <p>
+      Wishing you a day filled with love, happiness, and lots of fun!  
+      May all your dreams come true 💖✨ 
+    </p>
+    <button onclick="showMessage()">Click for Surprise 🎁</button>
+    <p id="msg" style="margin-top:18px; font-weight:bold;"></p>
+  </div>
+
+  <script>
+    function showMessage(){
+      document.getElementById("msg").innerHTML =
+        "🎊 You are amazing! Have a wonderful year ahead! 🎊";
+    }
+  </script>
+
+</body>
+</html>
